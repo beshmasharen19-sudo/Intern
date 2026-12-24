@@ -1,0 +1,317 @@
+
+.application-details-page {
+  min-height: 100vh;
+  padding: 40px 24px 70px;
+  background: #f5f7fb;
+}
+
+.application-details-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.application-back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #3157a4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.application-details-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.application-eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.application-details-heading h1 {
+  margin: 8px 0;
+  color: #17233c;
+}
+
+.application-details-heading p {
+  color: #64748b;
+}
+
+.application-status-control {
+  min-width: 220px;
+}
+
+.application-status-control label,
+.application-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.application-status-control select,
+.application-form select,
+.application-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ed;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.application-detail-card {
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  background: white;
+}
+
+.application-detail-card h2 {
+  margin: 0 0 20px;
+  color: #17233c;
+  font-size: 20px;
+}
+
+.application-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.application-detail-grid div {
+  min-width: 0;
+}
+
+.application-detail-grid span {
+  display: block;
+  margin-bottom: 7px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.application-detail-grid strong,
+.application-detail-grid a {
+  color: #26364f;
+  overflow-wrap: anywhere;
+}
+
+.application-detail-grid a {
+  color: #3157a4;
+}
+
+.application-section-description {
+  margin: -8px 0 18px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.application-message-list,
+.application-history-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.application-message,
+.application-history-item {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f5f7fb;
+}
+
+.application-message.admin-message {
+  margin-left: 30px;
+  background: #eaf0ff;
+}
+
+.application-message.student-message {
+  margin-right: 30px;
+  background: #f1f5f9;
+}
+
+.application-message p,
+.application-history-item p {
+  margin: 8px 0;
+  color: #334155;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.application-message small,
+.application-history-item small {
+  color: #718096;
+  font-size: 12px;
+}
+
+.application-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.application-form textarea {
+  resize: vertical;
+}
+
+.application-form button {
+  justify-self: start;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #3157a4;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-form button:hover {
+  background: #244581;
+}
+
+.application-empty {
+  color: #718096;
+  font-size: 14px;
+}
+
+.application-call-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #3157a4;
+  font-weight: 600;
+}
+
+.private-notes-card {
+  border-color: #e8d9a9;
+  background: #fffdf6;
+}
+
+@media (max-width: 700px) {
+  .application-details-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .application-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-details-page {
+    padding: 25px 14px 50px;
+  }
+
+  .application-detail-card {
+    padding: 20px;
+  }
+}
+
+/* Fix admin listing content width and alignment */
+
+.dashboard-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.dashboard-row-copy {
+  display: flex;
+  align-items: center;
+  width: 100% !important;
+  min-width: 0;
+  gap: 18px;
+}
+
+.dashboard-row-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  gap: 8px;
+}
+
+.dashboard-row-details strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: #17243b;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.5;
+}
+
+.dashboard-row-details span {
+  display: block;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.dashboard-row-details p {
+  width: 100%;
+  max-width: none !important;
+  margin: 4px 0 0;
+  color: #68758a;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-company-name {
+  color: #40516b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-location {
+  color: #778397;
+  font-size: 13px;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.admin-edit-button,
+.admin-delete-button {
+  min-width: 85px;
+  padding: 11px 17px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-row {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .admin-actions {
+    justify-content: flex-start;
+  }
+}
+

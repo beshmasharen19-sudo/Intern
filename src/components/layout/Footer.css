@@ -1,0 +1,125 @@
+.site-footer {
+  margin-top: auto;
+  padding: 44px 0 18px;
+  border-top: 1px solid var(--ic-line);
+  background: var(--ic-surface);
+  color: var(--ic-navy);
+}
+
+.footer-inner {
+  width: min(calc(100% - 64px), 1240px);
+  margin: 0 auto;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(130px, 0.7fr));
+  gap: clamp(28px, 5vw, 72px);
+  padding-bottom: 34px;
+}
+
+.footer-brand-block {
+  max-width: 290px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.footer-brand img {
+  display: block;
+  width: 142px;
+  height: auto;
+}
+
+.footer-description {
+  max-width: 270px;
+  margin: 12px 0 0;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.footer-link-column h2 {
+  margin: 4px 0 15px;
+  color: var(--ic-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footer-navigation {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-navigation a {
+  color: var(--ic-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.footer-navigation a:hover {
+  color: var(--ic-primary);
+}
+
+.footer-navigation a:focus-visible,
+.footer-bottom a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--ic-primary);
+  outline-offset: 3px;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ic-line);
+  color: var(--ic-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .footer-inner {
+    width: calc(100% - 40px);
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer {
+    padding-top: 34px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 18px;
+    padding-bottom: 28px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

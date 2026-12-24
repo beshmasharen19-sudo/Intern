@@ -1,0 +1,92 @@
+
+.register-selection-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background: #f8fafc;
+}
+
+.register-selection-container {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.register-selection-container h1 {
+  font-size: 36px;
+  color: #172033;
+  margin: 12px 0;
+}
+
+.register-selection-intro {
+  color: #687386;
+  margin-bottom: 36px;
+}
+
+.register-role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.register-role-card {
+  background: #ffffff;
+  padding: 36px 28px;
+  border: 1px solid #e5eaf0;
+  border-radius: 16px;
+}
+
+.register-role-icon {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.register-role-card h2 {
+  color: #172033;
+  margin-bottom: 12px;
+}
+
+.register-role-card p {
+  color: #687386;
+  line-height: 1.7;
+  min-height: 80px;
+}
+
+.register-role-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 24px;
+  background: #263d73;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.register-role-button:hover {
+  background: #192c59;
+}
+
+.register-login-link {
+  margin-top: 30px;
+  color: #687386;
+}
+
+.register-login-link a {
+  color: #263d73;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .register-role-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .register-selection-container h1 {
+    font-size: 28px;
+  }
+}
+

@@ -1,0 +1,81 @@
+
+.login-selection-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background: #f8fafc;
+}
+
+.login-selection-container {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.login-selection-container h1 {
+  font-size: 38px;
+  margin: 12px 0;
+  color: #172033;
+}
+
+.login-selection-intro {
+  color: #687386;
+  margin-bottom: 36px;
+}
+
+.login-role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.login-role-card {
+  background: #ffffff;
+  padding: 36px 28px;
+  border: 1px solid #e5eaf0;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.login-role-icon {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.login-role-card h2 {
+  color: #172033;
+  margin-bottom: 12px;
+}
+
+.login-role-card p {
+  color: #687386;
+  line-height: 1.7;
+  min-height: 72px;
+}
+
+.role-login-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 24px;
+  background: #263d73;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.role-login-button:hover {
+  background: #192c59;
+}
+
+@media (max-width: 600px) {
+  .login-role-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .login-selection-container h1 {
+    font-size: 30px;
+  }
+}

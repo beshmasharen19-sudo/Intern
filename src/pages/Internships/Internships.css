@@ -1,0 +1,279 @@
+.app-page {
+  min-height: 100vh;
+  padding: 72px 0 96px;
+  background:
+    radial-gradient(ellipse at 92% 3%, rgba(214, 107, 180, 0.08), transparent 28%),
+    var(--ic-background);
+}
+
+.page-container {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.page-heading {
+  max-width: 760px;
+  margin: 0 0 38px;
+  text-align: left;
+}
+
+.page-eyebrow {
+  margin: 0 0 12px;
+  color: var(--ic-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: var(--ic-navy);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.page-heading > p:last-child {
+  max-width: 650px;
+  margin: 16px 0 0;
+  color: var(--ic-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.app-page .listing-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(170px, 1fr)) auto;
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 16px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius-md);
+  background: var(--ic-surface);
+  box-shadow: var(--ic-shadow-sm);
+}
+
+.app-page .listing-filters input,
+.app-page .listing-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius-sm);
+  outline: none;
+  background: #fff;
+  color: var(--ic-text);
+  color-scheme: light;
+  font-size: 13px;
+}
+
+.app-page .listing-filters input::placeholder {
+  color: #9295a8;
+}
+
+.app-page .listing-filters input:focus,
+.app-page .listing-filters select:focus {
+  border-color: var(--ic-primary);
+  box-shadow: 0 0 0 3px rgba(112, 88, 210, 0.13);
+}
+
+.app-page .listing-filters select option {
+  background: #fff;
+  color: var(--ic-text);
+}
+
+.app-page .listing-filters .page-button {
+  min-width: 100px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--ic-radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.results-heading h2 {
+  margin: 0;
+  color: var(--ic-navy);
+  font-size: 19px;
+}
+
+.results-heading span {
+  color: var(--ic-muted);
+  font-size: 12px;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.empty-state {
+  padding: 56px 20px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius-md);
+  background: var(--ic-surface);
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0 0 10px;
+  color: var(--ic-navy);
+}
+
+.empty-state p {
+  margin: 0 0 20px;
+  color: var(--ic-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 980px) {
+  .app-page .listing-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-page .listing-filters > label:nth-of-type(2),
+  .app-page .listing-filters > label:nth-of-type(3),
+  .app-page .listing-filters > button {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .app-page .filter-search {
+    grid-column: 1 / -1;
+  }
+
+  .app-page .listing-filters .page-button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-page {
+    padding: 42px 0 60px;
+  }
+
+  .page-container {
+    width: calc(100% - 36px);
+  }
+
+  .app-page .listing-filters {
+    grid-template-columns: 1fr;
+    padding: 13px;
+  }
+
+  .app-page .filter-search {
+    grid-column: auto;
+  }
+
+  .app-page .listing-filters > label:nth-of-type(2),
+  .app-page .listing-filters > label:nth-of-type(3),
+  .app-page .listing-filters > button {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* INTERNSHIPS PAGE HEADING */
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.page-heading .page-eyebrow {
+  font-size: 17px;
+  font-weight: 700;
+  color: #a66bff;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.page-heading h1 {
+  font-size: 22px;
+  font-weight: 750;
+  color: #24213a;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .page-heading h1 {
+    font-size: 34px;
+  }
+
+  .page-heading h1 {
+    font-size: 19px;
+  }
+
+  .page-heading .page-eyebrow {
+    font-size: 14px;
+  }
+}
+/* PAGE HEADING */
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.page-heading .page-eyebrow {
+  font-size: 19px;
+  font-weight: 700;
+  color: #8b5cf6;
+  letter-spacing: 1.2px;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  font-size: 44px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .page-heading .page-eyebrow {
+    font-size: 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 36px;
+  }
+}

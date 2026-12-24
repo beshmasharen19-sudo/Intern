@@ -1,0 +1,107 @@
+
+.career-application-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  background: #f4f6fb;
+}
+
+.career-application-card {
+  max-width: 760px;
+  margin: auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.career-application-card h1 {
+  margin: 20px 0 8px;
+  color: #172554;
+}
+
+.application-subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.back-link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.selected-job {
+  padding: 18px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  background: #eff6ff;
+}
+
+.selected-job h3 {
+  margin: 0 0 6px;
+  color: #1e3a8a;
+}
+
+.selected-job p {
+  margin: 0;
+  color: #64748b;
+}
+
+.career-application-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-application-card form h3 {
+  margin-top: 20px;
+  color: #172554;
+}
+
+.career-application-card label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.career-application-card input,
+.career-application-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.career-application-card textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.career-application-card button {
+  margin-top: 15px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.career-application-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.application-error {
+  color: #dc2626;
+}
+
+.success-card {
+  text-align: center;
+}
+
+.success-card h2 {
+  color: #15803d;
+}

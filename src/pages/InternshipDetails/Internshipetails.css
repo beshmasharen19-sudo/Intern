@@ -1,0 +1,125 @@
+
+.application-form-section {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.application-form-card {
+  position: relative;
+  background: #fff;
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+}
+
+.application-form-card h2 {
+  margin-bottom: 10px;
+}
+
+.application-form-card h3 {
+  margin: 28px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.application-form-intro {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.application-form-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.applicant-account-details {
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.applicant-account-details p {
+  margin: 5px 0;
+}
+
+.application-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.application-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.application-form-grid input,
+.application-form-grid select,
+.application-form-grid textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+}
+
+.application-form-grid textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.application-form-grid input:focus,
+.application-form-grid select:focus,
+.application-form-grid textarea:focus {
+  outline: none;
+  border-color: #6475d9;
+}
+
+.application-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.application-cancel {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.application-form-message {
+  color: #dc2626;
+  margin-top: 15px;
+}
+
+.application-success {
+  color: #15803d;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .application-form-card {
+    padding: 24px 18px;
+  }
+
+  .application-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-form-actions {
+    flex-direction: column;
+  }
+}

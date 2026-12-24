@@ -1,0 +1,430 @@
+
+/* =========================================
+   CAREER OPPORTUNITIES PAGE
+========================================= */
+
+.app-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 55px 0 100px;
+  background: #f7f8fc;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.app-page .page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 68px 65px;
+  margin: 0 0 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(139, 111, 255, 0.3), transparent 30%),
+    linear-gradient(115deg, #151a39 0%, #252858 55%, #51429b 100%);
+  box-shadow: 0 18px 45px rgba(28, 30, 75, 0.13);
+}
+
+.app-page .page-heading::before,
+.app-page .page-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.app-page .page-heading::before {
+  width: 280px;
+  height: 280px;
+  right: -70px;
+  top: -150px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.035),
+    0 0 0 70px rgba(255, 255, 255, 0.025);
+}
+
+.app-page .page-heading::after {
+  width: 180px;
+  height: 180px;
+  right: 160px;
+  bottom: -130px;
+  background: rgba(155, 130, 255, 0.12);
+  filter: blur(4px);
+}
+
+.app-page .page-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+.app-page .page-eyebrow {
+  display: inline-block;
+  color: #c3b5ff !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.app-page .page-heading h1 {
+  color: #ffffff !important;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.7px;
+  max-width: 700px;
+  margin: 0 0 18px;
+}
+
+.app-page .page-heading > p:last-child {
+  color: #e0e1f2 !important;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0;
+}
+
+/* =========================================
+   JOB LISTING GRID
+========================================= */
+
+.app-page .listing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* =========================================
+   JOB CARDS
+========================================= */
+
+.app-page .detail-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e9eaf2;
+  border-radius: 17px;
+  box-shadow: 0 5px 22px rgba(28, 35, 75, 0.045);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.app-page .detail-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #5265e9, #9862df);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.app-page .detail-card:hover {
+  transform: translateY(-5px);
+  border-color: #d8d2f5;
+  box-shadow: 0 17px 38px rgba(44, 44, 100, 0.09);
+}
+
+.app-page .detail-card:hover::before {
+  opacity: 1;
+}
+
+/* COMPANY NAME */
+
+.app-page .listing-company {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 13px;
+  margin: 0 0 20px;
+  border: 1px solid #e9e5ff;
+  border-radius: 7px;
+  background: #f3f0ff;
+  color: #6853bd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* JOB TITLE */
+
+.app-page .detail-card h2 {
+  color: #202541;
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  margin: 0 0 17px;
+}
+
+
+/* PROFESSIONAL JOB DETAILS - NO BOXES */
+
+.app-page .listing-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 22px;
+}
+
+.app-page .listing-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #68718a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Small separators between details */
+.app-page .listing-tags span:not(:last-child)::after {
+  content: "•";
+  color: #9b8bd9;
+  margin: 0 12px;
+  font-size: 13px;
+}
+
+
+/* DESCRIPTION */
+
+.app-page .detail-card > p:not(.listing-company) {
+  color: #737b91;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 17px;
+}
+
+/* SALARY HIGHLIGHT */
+
+.app-page .detail-card > p:last-of-type {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  margin: 0 0 23px;
+  border: 1px solid #e9e8f7;
+  border-radius: 9px;
+  background: #f8f7ff;
+  color: #6255a3;
+  font-size: 13px;
+}
+
+.app-page .detail-card > p strong {
+  color: #303653;
+  font-weight: 750;
+}
+
+/* APPLY BUTTON */
+
+.app-page .detail-card .page-button {
+  width: 100%;
+  min-height: 47px;
+  margin-top: auto;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #5265e9, #8058d9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(91, 83, 207, 0.17);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.app-page .detail-card .page-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 19px rgba(91, 83, 207, 0.25);
+}
+
+.app-page .detail-card .page-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   ERROR NOTICE
+========================================= */
+
+.app-page .demo-notice {
+  padding: 15px 18px;
+  margin-bottom: 25px;
+  border: 1px solid #f3d5dc;
+  border-radius: 10px;
+  background: #fff3f5;
+  color: #ad4056;
+  font-size: 13px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.app-page .empty-state {
+  padding: 70px 25px;
+  text-align: center;
+  border: 1px solid #e9eaf2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(37, 40, 80, 0.04);
+}
+
+.app-page .empty-state h2 {
+  color: #242944;
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+.app-page .empty-state p {
+  color: #7b8295;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.app-page .empty-state a {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #f0edff;
+  color: #6652c4;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.app-page .empty-state a:hover {
+  background: #e4dfff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .app-page {
+    padding: 35px 0 65px;
+  }
+
+  .app-page .page-heading {
+    padding: 48px 35px;
+    margin-bottom: 35px;
+  }
+
+  .app-page .listing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .app-page .detail-card {
+    padding: 27px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-page {
+    padding-top: 25px;
+  }
+
+  .page-container {
+    padding: 0 16px;
+  }
+
+  .app-page .page-heading {
+    padding: 38px 24px;
+    border-radius: 16px;
+  }
+
+  .app-page .page-heading h1 {
+    font-size: 34px;
+  }
+
+  .app-page .page-heading > p:last-child {
+    font-size: 13px;
+  }
+
+  .app-page .detail-card {
+    padding: 23px;
+  }
+
+  .app-page .detail-card h2 {
+    font-size: 21px;
+  }
+}
+
+
+.career-card-actions {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.career-card-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.career-view-btn {
+  border: 1px solid #6558c8;
+  background: #ffffff;
+  color: #6558c8;
+  transition: 0.2s ease;
+}
+
+.career-view-btn:hover {
+  background: #f2efff;
+}
+
+.app-page .career-card-actions .page-button {
+  margin-top: 0;
+}
+
+@media (max-width: 420px) {
+  .career-card-actions {
+    flex-direction: column;
+  }
+}

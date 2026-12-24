@@ -1,0 +1,219 @@
+.listing-grid .listing-card {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius-md);
+  background: var(--ic-surface);
+  box-shadow: var(--ic-shadow-sm);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.listing-grid .listing-card:hover {
+  border-color: #d3c8fb;
+  box-shadow: var(--ic-shadow-card);
+  transform: translateY(-4px);
+}
+
+.listing-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.listing-grid .listing-category,
+.listing-grid .listing-mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid #e2dafd;
+  border-radius: 999px;
+  background: var(--ic-lavender);
+  color: var(--ic-primary-hover);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.listing-grid .listing-mode {
+  border-color: var(--ic-line);
+  background: #f8f8fc;
+  color: var(--ic-muted);
+}
+
+.listing-grid .listing-company {
+  margin: 0 0 7px;
+  color: var(--ic-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.listing-grid .listing-card h2 {
+  margin: 0;
+  color: var(--ic-navy);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.listing-grid .listing-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 12px 0 20px;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+
+}
+
+.listing-grid .listing-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.listing-grid .listing-tags span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--ic-radius-sm);
+  background: #fbfbfe;
+  color: var(--ic-text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.listing-grid .listing-tags strong {
+  color: var(--ic-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.listing-skills {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.listing-skills-label {
+  color: var(--ic-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.listing-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.listing-skill-tags span {
+  padding: 5px 8px;
+  border: 1px solid #e6e1f7;
+  border-radius: 6px;
+  background: #faf9ff;
+  color: #5e51a6;
+  font-size: 11px;
+}
+
+.listing-grid .listing-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--ic-line);
+}
+
+.listing-grid .listing-stipend {
+  color: var(--ic-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.listing-grid .listing-stipend strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ic-navy);
+  font-size: 15px;
+}
+
+.listing-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.listing-details-link,
+.listing-apply-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.listing-details-link {
+  color: var(--ic-primary-hover);
+}
+
+.listing-details-link:hover {
+  background: var(--ic-lavender);
+}
+
+.listing-apply-link {
+  background: linear-gradient(110deg, var(--ic-secondary), var(--ic-primary));
+  color: #fff;
+}
+
+.listing-apply-link:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .listing-grid .listing-card {
+    padding: 20px;
+  }
+
+  .listing-grid .listing-card-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .listing-actions {
+    justify-content: stretch;
+  }
+
+  .listing-actions > a {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-grid .listing-card,
+  .listing-details-link,
+  .listing-apply-link {
+    transition: none;
+  }
+}
