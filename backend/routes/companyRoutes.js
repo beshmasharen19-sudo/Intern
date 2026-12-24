@@ -5,7 +5,11 @@ const mongoose = require("mongoose");
 const Company = require("../models/Company");
 const Internship = require("../models/Internship");
 const Application = require("../models/Application");
-const { sendApplicationDecisionEmail } = require("../services/emailService");
+const Student = require("../models/Student");
+const {
+  sendApplicationDecisionEmail,
+  sendApplicantEmail,
+} = require("../services/emailService");
 const {
   authenticate,
   authorizeRoles,
@@ -282,6 +286,98 @@ router.get(
   }
 );
 
+router.post(
+  "/applications/:id/email",
+  authenticate,
+  authorizeRoles("company"),
+  approvedCompanyOnly,
+  async (req, res) => {
+    const { subject, message } = req.body || {};
+    if (typeof subject !== "string" || typeof message !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "A subject and message are required.",
+      });
+    }
+
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedSubject || !trimmedMessage) {
+      return res.status(400).json({
+        success: false,
+        message: "A subject and message are required.",
+      });
+    }
+    if (/[\r\n]/.test(trimmedSubject)) {
+      return res.status(400).json({
+        success: false,
+        message: "The subject must be a single line.",
+      });
+    }
+    if (trimmedSubject.length > 200 || trimmedMessage.length > 10000) {
+      return res.status(400).json({
+        success: false,
+        message: "The subject or message exceeds the allowed length.",
+      });
+    }
+
+    const application = await Application.findOne({ id: req.params.id });
+    if (!application) {
+      return res.status(404).json({
+        success: false,
+        message: "Application not found.",
+      });
+    }
+
+    const ownsInternship = await Internship.exists({
+      id: application.internshipId,
+      companyId: req.user.id,
+    });
+    if (!ownsInternship) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot email this applicant.",
+      });
+    }
+
+    if (!application.studentId) {
+      return res.status(422).json({
+        success: false,
+        message: "The applicant's email address is unavailable.",
+      });
+    }
+
+    const student = await Student.findById(application.studentId).select("email");
+    const recipient =
+      typeof student?.email === "string" ? student.email.trim().toLowerCase() : "";
+    if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
+      return res.status(422).json({
+        success: false,
+        message: "The applicant's email address is invalid or unavailable.",
+      });
+    }
+
+    const result = await sendApplicantEmail({
+      to: recipient,
+      subject: trimmedSubject,
+      message: trimmedMessage,
+      companyName: req.user.name,
+      companyEmail: req.user.email,
+    });
+    if (!result.success) {
+      return res.status(502).json({
+        success: false,
+        message: result.message,
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "Email sent successfully.",
+    });
+  }
+);
+
 router.patch(
   "/applications/:id/status",
   authenticate,
@@ -341,7 +437,7 @@ router.patch(
           emailNotification = {
             sent: false,
             message:
-              "The application status was updated, but the automatic email could not be sent. Configure backend SMTP or use Email Applicant to send it from your mail app.",
+              "The application status was updated, but the automatic email could not be sent. Check the backend SMTP configuration.",
           };
         }
       }

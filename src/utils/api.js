@@ -1,3 +1,12 @@
+const defaultApiBaseUrl =
+  import.meta.env.DEV && typeof window !== "undefined"
+    ? `${window.location.protocol}//${window.location.hostname}:5000/api`
+    : "/api";
+
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || defaultApiBaseUrl
+).replace(/\/+$/, "");
+
 export function apiFetch(input, options = {}) {
   const headers = new Headers(options.headers || {});
   const token = localStorage.getItem("internconnectToken");

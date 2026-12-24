@@ -1,23 +1,7 @@
 import { useEffect, useState } from "react";
-import { apiJson } from "../../utils/api";
+import { API_BASE_URL, apiJson } from "../../utils/api";
 import "./EmployerDashboard.css";
-const BASE = "http://localhost:5000/api/companies";
-
-function applicantEmailLink(application, companyName) {
-  const recipient = application.studentEmail || application.contactEmail;
-  const subject = `Application update: ${application.internshipTitle || "your application"}`;
-  const body = [
-    `Hello ${application.studentName || "there"},`,
-    "",
-    `We are contacting you about your application for ${application.internshipTitle || "the internship"}.`,
-    `Current status: ${application.status || "Pending"}.`,
-    "",
-    "Regards,",
-    companyName || "Company",
-  ].join("\n");
-
-  return `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+const BASE = `${API_BASE_URL}/companies`;
 
 export default function EmployerDashboard() {
   const [tab, setTab] = useState("Overview");
@@ -28,6 +12,11 @@ export default function EmployerDashboard() {
   const [profile, setProfile] = useState(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [emailApplication, setEmailApplication] = useState(null);
+  const [emailSubject, setEmailSubject] = useState("");
+  const [emailMessage, setEmailMessage] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [emailSending, setEmailSending] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -102,6 +91,50 @@ export default function EmployerDashboard() {
       load();
     } catch (error) {
       setMessage(error.message || "Unable to update application.");
+    }
+  }
+
+  function openEmailComposer(application) {
+    setEmailApplication(application);
+    setEmailSubject(
+      `Application update: ${application.internshipTitle || "your application"}`
+    );
+    setEmailMessage("");
+    setEmailError("");
+  }
+
+  function closeEmailComposer() {
+    if (emailSending) return;
+    setEmailApplication(null);
+    setEmailError("");
+  }
+
+  async function sendEmail(event) {
+    event.preventDefault();
+    if (!emailApplication || emailSending) return;
+
+    setEmailSending(true);
+    setEmailError("");
+    try {
+      const result = await apiJson(
+        `${BASE}/applications/${encodeURIComponent(
+          emailApplication.id || emailApplication._id
+        )}/email`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subject: emailSubject,
+            message: emailMessage,
+          }),
+        }
+      );
+      setMessage(result.message || "Email sent successfully.");
+      setEmailApplication(null);
+    } catch (error) {
+      setEmailError(error.message || "Unable to send email to applicant.");
+    } finally {
+      setEmailSending(false);
     }
   }
 
@@ -384,12 +417,13 @@ export default function EmployerDashboard() {
 
           <div className="applicant-details-actions">
             {(selectedApplication.studentEmail || selectedApplication.contactEmail) && (
-              <a
+              <button
+                type="button"
                 className="page-button page-button-secondary"
-                href={applicantEmailLink(selectedApplication, profile?.name)}
+                onClick={() => openEmailComposer(selectedApplication)}
               >
                 Email Applicant
-              </a>
+              </button>
             )}
             <button
               type="button"
@@ -550,6 +584,68 @@ export default function EmployerDashboard() {
           </section>
         )}
       </section>
+      {emailApplication && (
+        <div className="applicant-email-backdrop">
+          <section
+            className="applicant-email-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="applicant-email-title"
+          >
+            <h2 id="applicant-email-title">Email Applicant</h2>
+            <p className="applicant-email-recipient">
+              <strong>{emailApplication.studentName}</strong>
+              <span>
+                {emailApplication.studentEmail || emailApplication.contactEmail}
+              </span>
+            </p>
+            <form className="applicant-email-form" onSubmit={sendEmail}>
+              <label>
+                Subject
+                <input
+                  type="text"
+                  value={emailSubject}
+                  onChange={(event) => setEmailSubject(event.target.value)}
+                  maxLength={200}
+                  required
+                />
+              </label>
+              <label>
+                Message
+                <textarea
+                  value={emailMessage}
+                  onChange={(event) => setEmailMessage(event.target.value)}
+                  maxLength={10000}
+                  rows={8}
+                  required
+                />
+              </label>
+              {emailError && (
+                <p className="applicant-email-error" role="alert">
+                  {emailError}
+                </p>
+              )}
+              <div className="applicant-email-actions">
+                <button
+                  type="button"
+                  className="page-button page-button-secondary"
+                  onClick={closeEmailComposer}
+                  disabled={emailSending}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="page-button page-button-primary"
+                  disabled={emailSending}
+                >
+                  {emailSending ? "Sending..." : "Send Email"}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

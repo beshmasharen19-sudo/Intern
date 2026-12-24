@@ -11,7 +11,9 @@ const Internship = require("../models/Internship");
 const Application = require("../models/Application");
 const emailService = require("../services/emailService");
 const sentDecisionEmails = [];
+const sentApplicantEmails = [];
 let failNextDecisionEmail = false;
+let failNextApplicantEmail = false;
 emailService.sendApplicationDecisionEmail = async (details) => {
   if (failNextDecisionEmail) {
     failNextDecisionEmail = false;
@@ -19,10 +21,22 @@ emailService.sendApplicationDecisionEmail = async (details) => {
   }
   sentDecisionEmails.push(details);
 };
+emailService.sendApplicantEmail = async (details) => {
+  if (failNextApplicantEmail) {
+    failNextApplicantEmail = false;
+    return {
+      success: false,
+      message: "The email could not be sent. Try again later.",
+    };
+  }
+  sentApplicantEmails.push(details);
+  return { success: true };
+};
 
 const adminId = "64a000000000000000000001";
 const studentId = "64a000000000000000000002";
 const companyId = "64a000000000000000000003";
+const otherCompanyId = "64a000000000000000000004";
 const accounts = new Map([
   [adminId, { _id: adminId, name: "Admin", email: "admin@example.com", role: "admin" }],
   [studentId, { _id: studentId, name: "Student", email: "student@example.com", role: "student" }],
@@ -31,6 +45,13 @@ const company = {
   _id: companyId,
   name: "Intern Connect Co",
   email: "company@example.com",
+  role: "company",
+  status: "approved",
+};
+const otherCompany = {
+  _id: otherCompanyId,
+  name: "Another Company",
+  email: "another-company@example.com",
   role: "company",
   status: "approved",
 };
@@ -82,7 +103,12 @@ Student.findById = (id) => ({
   select: async () => accounts.get(String(id)) || null,
 });
 Company.findById = (id) => {
-  const record = String(id) === companyId ? company : null;
+  const record =
+    String(id) === companyId
+      ? company
+      : String(id) === otherCompanyId
+        ? otherCompany
+        : null;
   return {
     select: async () => record,
     then(resolve, reject) {
@@ -309,6 +335,77 @@ test("company internship approval and rejection control student visibility and a
   assert.equal(acceptedApplication.status, 201);
 
   const applicationId = acceptedApplication.data.application.id;
+  const emailPath = `/api/companies/applications/${applicationId}/email`;
+  const emailBody = {
+    subject: "Application follow-up",
+    message: "We would like to discuss your application.",
+    to: "untrusted@example.com",
+  };
+
+  const studentEmailAttempt = await request(emailPath, {
+    userId: studentId,
+    method: "POST",
+    body: emailBody,
+  });
+  assert.equal(studentEmailAttempt.status, 403);
+
+  const otherCompanyEmailAttempt = await request(emailPath, {
+    userId: otherCompanyId,
+    role: "company",
+    method: "POST",
+    body: emailBody,
+  });
+  assert.equal(otherCompanyEmailAttempt.status, 403);
+
+  const missingMessage = await request(emailPath, {
+    userId: companyId,
+    method: "POST",
+    body: { subject: "Follow-up", message: "   " },
+  });
+  assert.equal(missingMessage.status, 400);
+
+  const oversizedSubject = await request(emailPath, {
+    userId: companyId,
+    method: "POST",
+    body: { subject: "s".repeat(201), message: "Follow-up" },
+  });
+  assert.equal(oversizedSubject.status, 400);
+
+  const studentAccount = accounts.get(studentId);
+  studentAccount.email = "not-an-email";
+  const invalidStudentEmail = await request(emailPath, {
+    userId: companyId,
+    method: "POST",
+    body: emailBody,
+  });
+  assert.equal(invalidStudentEmail.status, 422);
+  studentAccount.email = "student@example.com";
+
+  const directEmail = await request(emailPath, {
+    userId: companyId,
+    method: "POST",
+    body: emailBody,
+  });
+  assert.equal(directEmail.status, 200);
+  assert.equal(directEmail.data.success, true);
+  assert.equal(sentApplicantEmails.length, 1);
+  assert.equal(sentApplicantEmails[0].to, "student@example.com");
+  assert.notEqual(sentApplicantEmails[0].to, emailBody.to);
+  assert.equal(sentApplicantEmails[0].subject, emailBody.subject);
+  assert.equal(sentApplicantEmails[0].message, emailBody.message);
+  assert.equal(sentApplicantEmails[0].companyEmail, company.email);
+
+  failNextApplicantEmail = true;
+  const failedDirectEmail = await request(emailPath, {
+    userId: companyId,
+    method: "POST",
+    body: emailBody,
+  });
+  assert.equal(failedDirectEmail.status, 502);
+  assert.equal(failedDirectEmail.data.success, false);
+  assert.match(failedDirectEmail.data.message, /could not be sent/i);
+  assert.doesNotMatch(failedDirectEmail.data.message, /SMTP_PASS|password/i);
+
   const acceptedDecision = await request(
     `/api/companies/applications/${applicationId}/status`,
     {
