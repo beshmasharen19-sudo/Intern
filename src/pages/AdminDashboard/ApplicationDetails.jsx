@@ -1,12 +1,12 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./ApplicationDetails.css";
 
-const API_URL = "http://localhost:5000/api/applications";
-const MESSAGE_API_URL = "http://localhost:5000/api/messages";
-const COORDINATOR_API_URL = "http://localhost:5000/api/coordinator";
+const API_URL = `${API_BASE_URL}/applications`;
+const MESSAGE_API_URL = `${API_BASE_URL}/messages`;
+const COORDINATOR_API_URL = `${API_BASE_URL}/coordinator`;
 
 const statusOptions = [
   "Pending",

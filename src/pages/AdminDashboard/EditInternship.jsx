@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./AdminDashboard.css";
 
-const API_URL = "http://localhost:5000/api/internships";
+const API_URL = `${API_BASE_URL}/internships`;
 
 export default function EditInternship() {
   const { id } = useParams();

@@ -3,19 +3,19 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import CareerEnquiry from "./CareerEnquiry";
 import SupportEnquiries from "./SupportEnquiries";
-import { apiFetch, apiJson } from "../../utils/api";
+import { API_BASE_URL, apiFetch, apiJson } from "../../utils/api";
 
 import {
   getPlatformSettings,
 } from "../../utils/internconnectStorage";
 import "./AdminDashboard.css";
 
-const API_URL = "http://localhost:5000/api/applications";
-const COORDINATOR_API_URL = "http://localhost:5000/api/coordinator";
-const INTERNSHIP_API_URL = "http://localhost:5000/api/internships";
-const CAREER_API_URL = "http://localhost:5000/api/careers";
-const STUDENT_API_URL = "http://localhost:5000/api/students";
-const COMPANY_API_URL = "http://localhost:5000/api/companies/admin";
+const API_URL = `${API_BASE_URL}/applications`;
+const COORDINATOR_API_URL = `${API_BASE_URL}/coordinator`;
+const INTERNSHIP_API_URL = `${API_BASE_URL}/internships`;
+const CAREER_API_URL = `${API_BASE_URL}/careers`;
+const STUDENT_API_URL = `${API_BASE_URL}/students`;
+const COMPANY_API_URL = `${API_BASE_URL}/companies/admin`;
 
 
 
@@ -108,7 +108,7 @@ export default function AdminDashboard() {
 const [messagesError, setMessagesError] = useState("");
 const [sendingMessage, setSendingMessage] = useState(false);
 
-const MESSAGE_API_URL = "http://localhost:5000/api/messages";
+const MESSAGE_API_URL = `${API_BASE_URL}/messages`;
   const [notes, setNotes] = useState([]);
   const [contactHistory, setContactHistory] = useState([]);
   const [coordinatorLoading, setCoordinatorLoading] = useState(false);
@@ -1860,7 +1860,7 @@ function SettingsPanel() {
 
   async function loadSettings() {
     try {
-      const response = await apiFetch("http://localhost:5000/api/settings/admin");
+      const response = await apiFetch(`${API_BASE_URL}/settings/admin`);
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.message || "Unable to load platform settings.");
@@ -1883,7 +1883,7 @@ function SettingsPanel() {
 
     try {
       const response = await apiFetch(
-        "http://localhost:5000/api/settings/admin",
+        `${API_BASE_URL}/settings/admin`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -1918,7 +1918,7 @@ function SettingsPanel() {
     try {
       const announcement = new FormData(event.currentTarget).get("announcement");
       const response = await apiFetch(
-        "http://localhost:5000/api/settings/admin",
+        `${API_BASE_URL}/settings/admin`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },

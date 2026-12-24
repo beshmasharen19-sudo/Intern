@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 
-const API_URL = "http://localhost:5000/api/support/enquiries";
+const API_URL = `${API_BASE_URL}/support/enquiries`;
 const statuses = ["New", "In Progress", "Resolved"];
 
 function formatDate(value) {

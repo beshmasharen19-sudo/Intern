@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from "react";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 
 import { getCourseMedia } from "../../utils/courseMediaStorage";
 
-const API_URL = "http://localhost:5000/api/careers";
+const API_URL = `${API_BASE_URL}/careers`;
 
 function formatDate(value) {
   if (!value) return "Not available";
