@@ -6,11 +6,11 @@ import { Link } from "react-router-dom";
 import {
   getCurrentUser,
 } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 
-const API_URL = "http://localhost:5000/api/applications";
-const MESSAGE_API_URL = "http://localhost:5000/api/messages";
-const CAREER_API_URL = "http://localhost:5000/api/careers";
+const API_URL = `${API_BASE_URL}/applications`;
+const MESSAGE_API_URL = `${API_BASE_URL}/messages`;
+const CAREER_API_URL = `${API_BASE_URL}/careers`;
 
 export default function StudentDashboard() {
   const [currentStudent, setCurrentStudent] = useState(null);
