@@ -1,41 +1,52 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const nodemailer = require("nodemailer");
+const { google } = require("googleapis");
 const {
   sendApplicantEmail,
   sendApplicationDecisionEmail,
 } = require("../services/emailService");
 
-test("applicant and decision emails share SMTP settings and configured sender", async () => {
+function decodeMimeBodies(mime) {
+  return [...mime.matchAll(
+    /Content-Transfer-Encoding: base64\r\n\r\n([\s\S]*?)(?=\r\n--|$)/g
+  )].map((match) =>
+    Buffer.from(match[1].replace(/\r\n/g, ""), "base64").toString("utf8")
+  );
+}
+
+test("Gmail OAuth2 sends applicant and decision MIME messages", async () => {
   const envKeys = [
-    "SMTP_HOST",
-    "SMTP_PORT",
-    "SMTP_SECURE",
-    "SMTP_USER",
-    "SMTP_PASS",
-    "SMTP_FROM",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_REFRESH_TOKEN",
+    "GOOGLE_EMAIL",
   ];
   const previousEnv = Object.fromEntries(
     envKeys.map((key) => [key, process.env[key]])
   );
-  const originalCreateTransport = nodemailer.createTransport;
+  const originalGmail = google.gmail;
   const originalConsoleError = console.error;
-  const transportOptions = [];
-  const sentMessages = [];
+  const calls = [];
+  const authClients = [];
   let failDelivery = false;
+  let hangDelivery = false;
 
-  process.env.SMTP_HOST = "smtp.gmail.com";
-  process.env.SMTP_PORT = "587";
-  process.env.SMTP_SECURE = "false";
-  process.env.SMTP_USER = "smtp-user@example.com";
-  process.env.SMTP_PASS = "test-app-password";
-  process.env.SMTP_FROM = "configured-sender@example.com";
-  nodemailer.createTransport = (options) => {
-    transportOptions.push(options);
+  process.env.GOOGLE_CLIENT_ID = "test-client-id";
+  process.env.GOOGLE_CLIENT_SECRET = "test-client-secret";
+  process.env.GOOGLE_REFRESH_TOKEN = "test-refresh-token";
+  process.env.GOOGLE_EMAIL = "sender@example.com";
+  google.gmail = (options) => {
+    authClients.push(options.auth);
     return {
-      sendMail: async (mail) => {
-        sentMessages.push(mail);
-        if (failDelivery) throw new Error("SMTP server unavailable");
+      users: {
+        messages: {
+          send: async (request) => {
+            calls.push(request);
+            if (hangDelivery) return new Promise(() => {});
+            if (failDelivery) throw new Error("Mock Gmail API failure");
+            return { data: { id: "mock-message-id" } };
+          },
+        },
       },
     };
   };
@@ -47,13 +58,32 @@ test("applicant and decision emails share SMTP settings and configured sender", 
       message: "Please contact us about your application.",
       companyName: "Example Company",
       companyEmail: "company@example.com",
+      html: "<p>Please contact us about your application.</p>",
     });
+
     assert.deepEqual(applicantResult, { success: true });
-    assert.equal(sentMessages[0].from, "configured-sender@example.com");
-    assert.equal(sentMessages[0].to, "student@example.com");
-    assert.equal(sentMessages[0].replyTo, "company@example.com");
-    assert.match(sentMessages[0].text, /Example Company/);
-    assert.match(sentMessages[0].text, /Please contact us/);
+    assert.equal(calls[0].userId, "me");
+    assert.equal(calls[0].timeout, 15000);
+    assert.match(calls[0].requestBody.raw, /^[A-Za-z0-9_-]+$/);
+    const applicantMime = Buffer.from(
+      calls[0].requestBody.raw,
+      "base64url"
+    ).toString("utf8");
+    assert.match(applicantMime, /From: sender@example\.com/);
+    assert.match(applicantMime, /To: student@example\.com/);
+    assert.match(applicantMime, /Reply-To: company@example\.com/);
+    assert.match(applicantMime, /multipart\/alternative/);
+    assert.match(applicantMime, /text\/plain; charset="UTF-8"/);
+    assert.match(applicantMime, /text\/html; charset="UTF-8"/);
+    const applicantBodies = decodeMimeBodies(applicantMime);
+    assert.match(
+      applicantBodies[0],
+      /Message from Example Company:\n\nPlease contact us/
+    );
+    assert.equal(
+      applicantBodies[1],
+      "<p>Please contact us about your application.</p>"
+    );
 
     await sendApplicationDecisionEmail({
       to: "student@example.com",
@@ -62,33 +92,68 @@ test("applicant and decision emails share SMTP settings and configured sender", 
       internshipTitle: "Developer Intern",
       status: "Accepted",
     });
-    assert.equal(sentMessages[1].from, "configured-sender@example.com");
-    assert.match(sentMessages[1].subject, /Developer Intern/);
+    assert.equal(calls[1].userId, "me");
+    const decisionMime = Buffer.from(
+      calls[1].requestBody.raw,
+      "base64url"
+    ).toString("utf8");
+    const encodedSubject = decisionMime.match(
+      /^Subject: =\?UTF-8\?B\?([^?]+)\?=$/m
+    );
+    assert.equal(
+      Buffer.from(encodedSubject[1], "base64").toString("utf8"),
+      "Update on your Developer Intern application"
+    );
+    assert.match(decisionMime, /text\/plain; charset="UTF-8"/);
+    assert.match(
+      decodeMimeBodies(decisionMime)[0],
+      /Example Company has approved your application for Developer Intern/
+    );
 
-    assert.deepEqual(transportOptions[0], {
-      host: "smtp.gmail.com",
-      port: 587,
-      secure: false,
-      auth: {
-        user: "smtp-user@example.com",
-        pass: "test-app-password",
-      },
-    });
+    assert.equal(
+      authClients[0].credentials.refresh_token,
+      "test-refresh-token"
+    );
+    assert.ok(authClients[0] instanceof google.auth.OAuth2);
 
     failDelivery = true;
     console.error = () => {};
     const failedResult = await sendApplicantEmail({
       to: "student@example.com",
       subject: "Application follow-up",
-      message: "Please contact us about your application.",
+      message: "Try again.",
       companyName: "Example Company",
-      companyEmail: "company@example.com",
     });
     assert.equal(failedResult.success, false);
     assert.match(failedResult.message, /could not be sent/i);
-    assert.doesNotMatch(failedResult.message, /SMTP_PASS|password/i);
+    assert.doesNotMatch(
+      failedResult.message,
+      /test-client-secret|test-refresh-token/i
+    );
+
+    failDelivery = false;
+    hangDelivery = true;
+    const originalSetTimeout = global.setTimeout;
+    const originalClearTimeout = global.clearTimeout;
+    global.setTimeout = (callback) => {
+      queueMicrotask(callback);
+      return 0;
+    };
+    global.clearTimeout = () => {};
+    try {
+      const timedOutResult = await sendApplicantEmail({
+        to: "student@example.com",
+        subject: "Application follow-up",
+        message: "Try again.",
+      });
+      assert.equal(timedOutResult.success, false);
+      assert.match(timedOutResult.message, /could not be sent/i);
+    } finally {
+      global.setTimeout = originalSetTimeout;
+      global.clearTimeout = originalClearTimeout;
+    }
   } finally {
-    nodemailer.createTransport = originalCreateTransport;
+    google.gmail = originalGmail;
     console.error = originalConsoleError;
     for (const key of envKeys) {
       if (previousEnv[key] === undefined) {

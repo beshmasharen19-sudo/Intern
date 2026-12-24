@@ -433,11 +433,14 @@ router.patch(
           await application.save();
           emailNotification = { sent: true };
         } catch (error) {
-          console.error("Application decision email error:", error);
+          console.error(
+            "Application decision email error:",
+            error.message || "Gmail API request failed."
+          );
           emailNotification = {
             sent: false,
             message:
-              "The application status was updated, but the automatic email could not be sent. Check the backend SMTP configuration.",
+              "The application status was updated, but the automatic email could not be sent. Check the Gmail API OAuth2 configuration.",
           };
         }
       }

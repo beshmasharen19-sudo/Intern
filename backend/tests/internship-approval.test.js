@@ -17,7 +17,7 @@ let failNextApplicantEmail = false;
 emailService.sendApplicationDecisionEmail = async (details) => {
   if (failNextDecisionEmail) {
     failNextDecisionEmail = false;
-    throw new Error("SMTP unavailable");
+    throw new Error("Gmail API unavailable");
   }
   sentDecisionEmails.push(details);
 };
@@ -404,7 +404,10 @@ test("company internship approval and rejection control student visibility and a
   assert.equal(failedDirectEmail.status, 502);
   assert.equal(failedDirectEmail.data.success, false);
   assert.match(failedDirectEmail.data.message, /could not be sent/i);
-  assert.doesNotMatch(failedDirectEmail.data.message, /SMTP_PASS|password/i);
+  assert.doesNotMatch(
+    failedDirectEmail.data.message,
+    /GOOGLE_CLIENT_SECRET|GOOGLE_REFRESH_TOKEN|password/i
+  );
 
   const acceptedDecision = await request(
     `/api/companies/applications/${applicationId}/status`,
