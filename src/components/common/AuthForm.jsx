@@ -1,7 +1,9 @@
 
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-const API_URL = "http://localhost:5000/api/auth";
+import { API_BASE_URL } from "../../utils/api";
+
+const API_URL = `${API_BASE_URL}/auth`;
 
 export default function AuthForm({ mode }) {
   const isRegister = mode === "register";
