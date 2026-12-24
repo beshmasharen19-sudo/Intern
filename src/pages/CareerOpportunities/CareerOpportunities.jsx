@@ -2,9 +2,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { getCurrentUser } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./CareerOpportunities.css";
-const API_URL = "http://localhost:5000/api/careers/opportunities";
+const API_URL = `${API_BASE_URL}/careers/opportunities`;
 
 export default function CareerOpportunities() {
   const [jobs, setJobs] = useState([]);

@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./Profile.css";
 
-const API_URL = "http://localhost:5000/api/students/me";
+const API_URL = `${API_BASE_URL}/students/me`;
 const profileFields = [
   "name",
   "email",

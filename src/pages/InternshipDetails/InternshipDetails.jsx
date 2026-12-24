@@ -2,10 +2,10 @@
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 
-const APPLICATION_API_URL = "http://localhost:5000/api/applications";
-const INTERNSHIP_API_URL = "http://localhost:5000/api/internships";
+const APPLICATION_API_URL = `${API_BASE_URL}/applications`;
+const INTERNSHIP_API_URL = `${API_BASE_URL}/internships`;
 
 export default function InternshipDetails() {
   const { internshipId } = useParams();

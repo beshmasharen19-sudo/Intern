@@ -1,9 +1,9 @@
 
 import { useState, useEffect } from "react";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./Enquiry.css";
 
-const API_URL = "http://localhost:5000/api/support/enquiries";
+const API_URL = `${API_BASE_URL}/support/enquiries`;
 const COMPANY = {
   email: "internconnect@gmail.com",
   phone: "+91 9876543210",

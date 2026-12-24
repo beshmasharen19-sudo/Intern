@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import InternshipCard from "../../components/common/InternshipCard";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./Internships.css";
 
-const API_URL = "http://localhost:5000/api/internships";
+const API_URL = `${API_BASE_URL}/internships`;
 
 export default function Internships() {
   const [searchParams, setSearchParams] = useSearchParams();

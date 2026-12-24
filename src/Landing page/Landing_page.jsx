@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import "./Landing_page.css";
 import { useNavigate } from "react-router-dom";
-import { apiFetch } from "../utils/api";
-const INTERNSHIP_API_URL = "http://localhost:5000/api/internships";
-const REVIEW_API_URL = "http://localhost:5000/api/reviews";
-const SETTINGS_API_URL = "http://localhost:5000/api/settings/public";
+import { API_BASE_URL, apiFetch } from "../utils/api";
+const INTERNSHIP_API_URL = `${API_BASE_URL}/internships`;
+const REVIEW_API_URL = `${API_BASE_URL}/reviews`;
+const SETTINGS_API_URL = `${API_BASE_URL}/settings/public`;
 const reveal = {
   hidden: { opacity: 0, y: 35 },
   visible: {

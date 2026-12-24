@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getCurrentUser } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./CareerDetails.css";
 
-const API_URL = "http://localhost:5000/api/careers/opportunities";
+const API_URL = `${API_BASE_URL}/careers/opportunities`;
 
 export default function CareerDetails() {
   const { id } = useParams();

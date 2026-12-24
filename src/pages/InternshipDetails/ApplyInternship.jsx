@@ -4,12 +4,12 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import {
   getCurrentUser,
 } from "../../utils/internconnectStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 
 import "./ApplyInternship.css";
 
-const APPLICATION_API_URL = "http://localhost:5000/api/applications";
-const INTERNSHIP_API_URL = "http://localhost:5000/api/internships";
+const APPLICATION_API_URL = `${API_BASE_URL}/applications`;
+const INTERNSHIP_API_URL = `${API_BASE_URL}/internships`;
 
 function ApplyInternship() {
   const navigate = useNavigate();

@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, Link, useParams } from "react-router-dom";
 import { getCurrentUser } from "../../utils/internconnectStorage";
 import { saveCourseMedia } from "../../utils/courseMediaStorage";
-import { apiFetch } from "../../utils/api";
+import { API_BASE_URL, apiFetch } from "../../utils/api";
 import "./CareerApplication.css";
 
-const API_URL = "http://localhost:5000/api/careers";
+const API_URL = `${API_BASE_URL}/careers`;
 
 export default function CareerApplication() {
   const location = useLocation();
